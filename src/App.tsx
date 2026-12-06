@@ -20,14 +20,12 @@ import {
 	Play,
 	RotateCcw,
 } from "lucide-react"
+import { applyPointDelta, type PointLedger } from "./lib/scoring"
 
-type Participant = {
+type Participant = PointLedger & {
 	id: string
 	name: string
 	color: string
-	points: number
-	pointsAdded: number
-	pointsRemoved: number
 }
 const STORE = "points-counter:participants"
 const TIMER_STORE = "points-counter:timers"
@@ -386,16 +384,7 @@ function ScorePage({
 	if (!person) return <Navigate to="/dashboard" replace />
 	const save = () => {
 		onUpdate(
-			participants.map(item =>
-				item.id === person.id
-					? {
-							...item,
-							points: Math.max(0, item.points + delta),
-							pointsAdded: item.pointsAdded + Math.max(delta, 0),
-							pointsRemoved: item.pointsRemoved + Math.abs(Math.min(delta, 0)),
-						}
-					: item
-			)
+			participants.map(item => (item.id === person.id ? applyPointDelta(item, delta) : item))
 		)
 		navigate("/dashboard")
 	}
@@ -427,7 +416,7 @@ function ScorePage({
 							-10
 						</button>
 						<div className="delta-value">
-							<strong>{Math.max(0, person.points + delta)}</strong>
+							<strong>{person.points}</strong>
 							<small>PUNTOS TOTALES</small>
 						</div>
 						<button
