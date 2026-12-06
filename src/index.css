@@ -875,6 +875,28 @@ h2 {
 	.score-card {
 		min-height: 320px;
 	}
+	.score-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+	.score-card {
+		padding: 14px 12px 15px;
+		border-radius: 18px;
+	}
+	.points-ring {
+		width: 92%;
+		margin: 12px auto 16px;
+	}
+	.points-ring span {
+		font-size: clamp(2.2rem, 12vw, 3.6rem);
+	}
+	.card-footer h2 {
+		font-size: 0.88rem;
+	}
+	.add-points-button {
+		padding-inline: 8px;
+		font-size: 0.78rem;
+	}
 	.wheels {
 		gap: 7px;
 		margin-top: 54px;
